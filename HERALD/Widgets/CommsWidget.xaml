@@ -1,0 +1,101 @@
+<UserControl x:Class="HERALD.Widgets.CommsWidget"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" 
+             d:DesignHeight="260" d:DesignWidth="360"
+             FontFamily="Consolas, Space Mono, JetBrains Mono, Courier New">
+
+    <UserControl.Resources>
+        <SolidColorBrush x:Key="SurfaceLowest" Color="#0C0E11"/>
+        <SolidColorBrush x:Key="SurfaceHigh" Color="#1A1C1F"/>
+        <SolidColorBrush x:Key="SurfaceVariant" Color="#333538"/>
+        <SolidColorBrush x:Key="OutlineVariant" Color="#514532"/>
+        <SolidColorBrush x:Key="OutlineColor" Color="#9E8E78"/>
+        <SolidColorBrush x:Key="CyanAccent" Color="#00DAF3"/>
+        <SolidColorBrush x:Key="GreenSuccess" Color="#59FA7E"/>
+        <SolidColorBrush x:Key="RedError" Color="#FFB4AB"/>
+        <SolidColorBrush x:Key="TextMuted" Color="#D6C4AC"/>
+    </UserControl.Resources>
+
+    <Border x:Name="WidgetBorder" Background="{StaticResource SurfaceLowest}" BorderBrush="{StaticResource CyanAccent}" BorderThickness="0,4,0,0" Padding="12">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- 0. Nagłówek kafelka -->
+            <Border Grid.Row="0" BorderBrush="{StaticResource OutlineVariant}" BorderThickness="0,0,0,1" Margin="0,0,0,8" Padding="0,0,0,4">
+                <DockPanel>
+                    <TextBlock x:Name="TxtTitle" Text="🧠 RDZEŃ SI // MATRYCA LOGICZNA" FontSize="11" FontWeight="Bold" Foreground="{StaticResource CyanAccent}"/>
+                    <TextBlock x:Name="TxtSystemId" Text="SYS.ID: AI-04-C" FontSize="9" Foreground="{StaticResource OutlineColor}" HorizontalAlignment="Right"/>
+                </DockPanel>
+            </Border>
+
+            <!-- 1. Pasek Serii i Procent Synchronizacji (0/6 .. 6/6) -->
+            <StackPanel Grid.Row="1" Margin="0,0,0,8">
+                <DockPanel Margin="0,0,0,4">
+                    <TextBlock x:Name="TxtStreakHeader" Text="SYNCHRONIZACJA RDZENIA:" FontSize="10" FontWeight="Bold" Foreground="{StaticResource TextMuted}"/>
+                    <TextBlock x:Name="TxtStreakPercent" Text="0% (SERIA 0/6)" FontSize="10" FontWeight="Bold" Foreground="{StaticResource CyanAccent}" HorizontalAlignment="Right"/>
+                </DockPanel>
+                
+                <!-- 6 segmentów postępu matrycy -->
+                <UniformGrid Columns="6" Height="14" Margin="0,0,0,2">
+                    <Border x:Name="Seg1" Background="{StaticResource SurfaceVariant}" BorderBrush="{StaticResource OutlineVariant}" BorderThickness="1" CornerRadius="2" Margin="1,0"/>
+                    <Border x:Name="Seg2" Background="{StaticResource SurfaceVariant}" BorderBrush="{StaticResource OutlineVariant}" BorderThickness="1" CornerRadius="2" Margin="1,0"/>
+                    <Border x:Name="Seg3" Background="{StaticResource SurfaceVariant}" BorderBrush="{StaticResource OutlineVariant}" BorderThickness="1" CornerRadius="2" Margin="1,0"/>
+                    <Border x:Name="Seg4" Background="{StaticResource SurfaceVariant}" BorderBrush="{StaticResource OutlineVariant}" BorderThickness="1" CornerRadius="2" Margin="1,0"/>
+                    <Border x:Name="Seg5" Background="{StaticResource SurfaceVariant}" BorderBrush="{StaticResource OutlineVariant}" BorderThickness="1" CornerRadius="2" Margin="1,0"/>
+                    <Border x:Name="Seg6" Background="{StaticResource SurfaceVariant}" BorderBrush="{StaticResource OutlineVariant}" BorderThickness="1" CornerRadius="2" Margin="1,0"/>
+                </UniformGrid>
+            </StackPanel>
+
+            <!-- 2. Trzy Węzły Analityczne (Symulacja 3 wyświetlaczy TM1637) -->
+            <UniformGrid Grid.Row="2" Columns="3" Margin="0,2,0,8" VerticalAlignment="Center">
+                <!-- Węzeł 1 -->
+                <Border x:Name="CardNode1" Background="{StaticResource SurfaceHigh}" BorderBrush="{StaticResource OutlineVariant}" BorderThickness="1" CornerRadius="4" Padding="6,8" Margin="2,0">
+                    <StackPanel HorizontalAlignment="Center">
+                        <TextBlock x:Name="TxtNode1Label" Text="WĘZEŁ 01" FontSize="9" FontWeight="Bold" Foreground="{StaticResource OutlineColor}" HorizontalAlignment="Center" Margin="0,0,0,3"/>
+                        <Border Background="#0E1720" BorderBrush="{StaticResource CyanAccent}" BorderThickness="1" CornerRadius="3" Padding="4,3" Margin="0,0,0,3">
+                            <TextBlock x:Name="TxtNode1Value" Text="DISP-1" FontSize="11" FontWeight="Bold" Foreground="{StaticResource CyanAccent}" HorizontalAlignment="Center"/>
+                        </Border>
+                        <TextBlock x:Name="TxtNode1State" Text="STANDBY" FontSize="8" Foreground="{StaticResource TextMuted}" HorizontalAlignment="Center"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Węzeł 2 -->
+                <Border x:Name="CardNode2" Background="{StaticResource SurfaceHigh}" BorderBrush="{StaticResource OutlineVariant}" BorderThickness="1" CornerRadius="4" Padding="6,8" Margin="2,0">
+                    <StackPanel HorizontalAlignment="Center">
+                        <TextBlock x:Name="TxtNode2Label" Text="WĘZEŁ 02" FontSize="9" FontWeight="Bold" Foreground="{StaticResource OutlineColor}" HorizontalAlignment="Center" Margin="0,0,0,3"/>
+                        <Border Background="#0E1720" BorderBrush="{StaticResource CyanAccent}" BorderThickness="1" CornerRadius="3" Padding="4,3" Margin="0,0,0,3">
+                            <TextBlock x:Name="TxtNode2Value" Text="DISP-2" FontSize="11" FontWeight="Bold" Foreground="{StaticResource CyanAccent}" HorizontalAlignment="Center"/>
+                        </Border>
+                        <TextBlock x:Name="TxtNode2State" Text="STANDBY" FontSize="8" Foreground="{StaticResource TextMuted}" HorizontalAlignment="Center"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Węzeł 3 -->
+                <Border x:Name="CardNode3" Background="{StaticResource SurfaceHigh}" BorderBrush="{StaticResource OutlineVariant}" BorderThickness="1" CornerRadius="4" Padding="6,8" Margin="2,0">
+                    <StackPanel HorizontalAlignment="Center">
+                        <TextBlock x:Name="TxtNode3Label" Text="WĘZEŁ 03" FontSize="9" FontWeight="Bold" Foreground="{StaticResource OutlineColor}" HorizontalAlignment="Center" Margin="0,0,0,3"/>
+                        <Border Background="#0E1720" BorderBrush="{StaticResource CyanAccent}" BorderThickness="1" CornerRadius="3" Padding="4,3" Margin="0,0,0,3">
+                            <TextBlock x:Name="TxtNode3Value" Text="DISP-3" FontSize="11" FontWeight="Bold" Foreground="{StaticResource CyanAccent}" HorizontalAlignment="Center"/>
+                        </Border>
+                        <TextBlock x:Name="TxtNode3State" Text="STANDBY" FontSize="8" Foreground="{StaticResource TextMuted}" HorizontalAlignment="Center"/>
+                    </StackPanel>
+                </Border>
+            </UniformGrid>
+
+            <!-- 3. Pasek Statusu i Diagnozy -->
+            <Border Grid.Row="3" BorderBrush="{StaticResource OutlineVariant}" BorderThickness="0,1,0,0" Padding="0,6,0,0">
+                <TextBlock x:Name="TxtCoreStatus" Text="RDZEŃ SI: CZUWANIE  •  SERIA 0/6"
+                           FontSize="10" FontWeight="Bold" Foreground="{StaticResource CyanAccent}"
+                           TextWrapping="Wrap" TextTrimming="CharacterEllipsis"/>
+            </Border>
+        </Grid>
+    </Border>
+</UserControl>

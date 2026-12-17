@@ -1,0 +1,213 @@
+{
+    "scenario_id": "dune_scenario_01",
+    "game_mode": "INCIDENT_SIMULATOR",
+    "header_title": "ŻNIWIARKA ",
+    "startup_message": "> SYSTEMY GOTOWE DO ZBIORU. PRZEKRĘĆ KLUCZYK I WCIŚNIJ PRZYCISK START.",
+    "mission_start_message": "> ROZRUCH PRZYJĘTY. SSAKI OPUSZCZONE. ROZPOCZĘTO ZBIÓR NA POLU MELANŻU.",
+    "console_title": "TERMINAL // DZIENNIK POKŁADOWY",
+    "sender_name": "ZARZĄD GILDII",
+    "vitals": {
+        "hull_label": "WYTRZYMAŁOŚĆ KADŁUBU",
+        "initial_hull_hp": 100,
+        "subsystems": [
+            {
+                "station_id": "MODULE_04_AI",
+                "label": "ŁĄCZNOŚĆ PLANETARNA",
+                "initial_hp": 49
+            },
+            {
+                "station_id": "MODULE_03_SW",
+                "label": "ENERGETYKA OSŁON",
+                "initial_hp": 73
+            },
+            {
+                "station_id": "MODULE_02_POTEN",
+                "label": "WYDAJNOŚĆ SSAKÓW",
+                "initial_hp": 85
+            }
+        ]
+    },
+    "stations": [
+        {
+            "station_id": "MODULE_01_START",
+            "widget": "alarm",
+            "title": "POWIADOMIENIA O AWARIACH",
+            "system_id_label": "SYS.ID: ALARM-05-B",
+            "texts": {
+                "nominal_status": "SYSTEMY SPRAWNE",
+                "nominal_subtitle": "BRAK AWARII",
+                "countdown_suffix": "CZAS NA NAPRAWĘ:"
+            }
+        },
+        {
+            "station_id": "MODULE_02_POTEN",
+            "widget": "radar",
+            "title": "KALIBRACJA SSAKÓW",
+            "system_id_label": "SYS.ID: SUCTION-01-C",
+            "texts": {
+                "coord_idle": "POZYCJA SKALIBROWANA",
+                "coord_live": "POZYCJA: [ X: {x} // Y: {y} // Z: {z} ]",
+                "coord_solved": "POZYCJA SKALIBROWANA",
+                "coord_destroyed": "SSAKI NIESPRAWNE",
+                "coord_incident": "AWARIA SSAKÓW ({s}s)"
+            }
+        },
+        {
+            "station_id": "MODULE_03_SW",
+            "widget": "power",
+            "title": "ENERGETYKA OSŁON",
+            "system_id_label": "SYS.ID: PWR-03-D",
+            "texts": {
+                "energy_label": "Zapas energii osłon:",
+                "rails_label": "Stan obwodów zasilania osłon:",
+                "rails_wait": "Oczekiwanie na odczyt obwodów...",
+                "rails_live": "Obwody: {a} {b} {c} {d} {e} {f}",
+                "destroyed_header": "GENERATOR ZNISZCZONY",
+                "destroyed_detail": "Obwody osłon odcięte. Kadłub bez ochrony."
+            }
+        },
+        {
+            "station_id": "MODULE_04_AI",
+            "widget": "comms",
+            "title": "ŁĄCZNOŚĆ PLANETARNA",
+            "system_id_label": "SYS.ID: COM-07-F",
+            "texts": {
+                "streak_header": "AUTORYZACJA PROTOKOŁU:",
+                "node_label": "KANAŁ",
+                "core_idle": "AUTORYZACJA W SYSTEMIE: POPRAWNA",
+                "core_calibrating": "PODAJ KLUCZ AUTORYZACYJNY {n}/6",
+                "core_wrong": "BŁĄD LOGIKI: SERIA ANULOWANA",
+                "core_solved": "AUTORYZACJA W SYSTEMIE: POPRAWNA",
+                "core_incident": "BŁĄD LOGIKI: SERIA ANULOWANA",
+                "core_destroyed": "MODUŁ ŁĄCZNOŚCI ZNISZCZONY"
+            }
+        }
+    ],
+    "game_over": {
+        "headline": "KATASTROFA ŻNIWIARKI",
+        "subtitle": "",
+        "footer": "MISJA ZAKOŃCZONA • CAŁKOWITE UNIERUCHOMIENIE",
+        "header_status": "STATUS: ROZBICIE TECHNICZNE",
+        "reason_hull_zero": "Wytrzymałość kadłuba spadła do 0% — trudne warunki na Arrakis zniszczyły żniwiarkę.",
+        "reason_all_subsystems_zero": "Wszystkie podsystemy żniwiarki uległy zniszczeniu. Maszyna uległa całkowitej degradacji.",
+        "reason_no_stations": "Brak aktywnych podsystemów do monitorowania."
+    },
+    "incident_generator": {
+        "min_interval_seconds": 12,
+        "max_interval_seconds": 22,
+        "default_repair_time_seconds": 45,
+        "default_penalty_hull_hp": 10,
+        "default_penalty_subsystem_hp": 25,
+        "panic_mode_seconds": 15
+    },
+    "incidents": [
+        {
+            "id": "INC_01_SPICE_BLOW_DRIFT",
+            "target_station": "MODULE_02_POTEN",
+            "alarm_title": "ROZKALIBROWANIE GŁOWIC SSAKÓW",
+            "terminal_alert": "ALARM: Twarda skorupa złoża wywołała odrzut głowic. Rozregulowana geometria ssaków — zsynchronizuj pozycję w Module 02.",
+            "repair_time_seconds": 45,
+            "penalty_hull_hp": 8,
+            "penalty_subsystem_hp": 20
+        },
+        {
+            "id": "INC_02_SCOOP_OVERLOAD",
+            "target_station": "MODULE_03_SW",
+            "alarm_title": "PRZECIĄŻENIE OBWODU SSAKÓW PRZYPRAWY",
+            "terminal_alert": "ALARM: Uruchomienie ssaków przy tak gęstym złożu przeciążyło obwód zasilania osłon. Zbalansuj sekcje w Module 03.",
+            "repair_time_seconds": 45,
+            "penalty_hull_hp": 8,
+            "penalty_subsystem_hp": 20
+        },
+        {
+            "id": "INC_03_TELEMETRY_DESYNC",
+            "target_station": "MODULE_04_AI",
+            "alarm_title": "BŁĄD TELEMETRII TONAŻU UROBKU",
+            "terminal_alert": "ALARM: Skok napięcia spowodował zerwanie transmisji danych do centrali Gildii. Wprowadź autoryzację w Module 04.",
+            "repair_time_seconds": 45,
+            "penalty_hull_hp": 8,
+            "penalty_subsystem_hp": 20
+        },
+        {
+            "id": "INC_04_SAND_JAM_VIBRATION",
+            "target_station": "MODULE_02_POTEN",
+            "alarm_title": "WIBRACJE ZABLOKOWANEJ GARDZIELI",
+            "terminal_alert": "ALARM: Zlepiony melanż blokuje kanał wlotowy. Drgania rozstrajają wysięgniki — skoryguj pozycję w Module 02.",
+            "repair_time_seconds": 40,
+            "penalty_hull_hp": 10,
+            "penalty_subsystem_hp": 22
+        },
+        {
+            "id": "INC_05_STATIC_DISCHARGE_SURGE",
+            "target_station": "MODULE_03_SW",
+            "alarm_title": "WYŁADOWANIE ELEKTROSTATYCZNE OSŁON",
+            "terminal_alert": "ALARM: Tarcie pyłu melanżowego wywołało łuk na pancerzu. Przebicie obwodów osłon — zbalansuj szyny w Module 03.",
+            "repair_time_seconds": 40,
+            "penalty_hull_hp": 10,
+            "penalty_subsystem_hp": 22
+        },
+        {
+            "id": "INC_06_CORIOLIS_STATIC",
+            "target_station": "MODULE_04_AI",
+            "alarm_title": "SZUM PYŁOWY NA PUNKTACH PRZEKAŹNIKOWYCH",
+            "terminal_alert": "ALARM: Zagęszczenie pyłu w atmosferze zagłusza kanał Gildii. Popraw sumę kontrolną transmisji w Module 04.",
+            "repair_time_seconds": 40,
+            "penalty_hull_hp": 10,
+            "penalty_subsystem_hp": 22
+        },
+        {
+            "id": "INC_07_COOLING_GRID_BREACH",
+            "target_station": "MODULE_03_SW",
+            "alarm_title": "ZWARCIE W ZESPOLE CHŁODZENIA OSŁON",
+            "terminal_alert": "ALARM KRYTYCZNY: Przegrzanie transformatorów osłon przeciwpiaskowych. Natychmiastowa rekonfiguracja obwodów w Module 03.",
+            "repair_time_seconds": 35,
+            "penalty_hull_hp": 14,
+            "penalty_subsystem_hp": 28
+        },
+        {
+            "id": "INC_08_HYDRAULIC_PRESSURE_DROP",
+            "target_station": "MODULE_02_POTEN",
+            "alarm_title": "SPADEK CIŚNIENIA W SIŁOWNIKACH SSAKÓW",
+            "terminal_alert": "ALARM KRYTYCZNY: Rozszczelnienie hydrauliki grozi wbiciem głowicy w skałę. Skompensuj pozycję w Module 02.",
+            "repair_time_seconds": 35,
+            "penalty_hull_hp": 14,
+            "penalty_subsystem_hp": 28
+        },
+        {
+            "id": "INC_09_SEPARATOR_LOGIC_FAULT",
+            "target_station": "MODULE_04_AI",
+            "alarm_title": "BŁĄD LOGIKI WIRÓWEK SEPARACYJNYCH",
+            "terminal_alert": "ALARM KRYTYCZNY: Zator w wirówkach pyłowych grozi rozerwaniem filtrów. Potwierdź procedurę czyszczenia w Module 04.",
+            "repair_time_seconds": 35,
+            "penalty_hull_hp": 14,
+            "penalty_subsystem_hp": 28
+        },
+        {
+            "id": "INC_10_EMERGENCY_STOW_LOCK",
+            "target_station": "MODULE_02_POTEN",
+            "alarm_title": "ZAKLESZCZENIE PROWADNIC WYSIĘGNIKA",
+            "terminal_alert": "PROCEDURA AWARYJNA: Przeciążony wysięgnik zablokował się w podłożu. Wprowadź pozycję luzowania w Module 02.",
+            "repair_time_seconds": 35,
+            "penalty_hull_hp": 16,
+            "penalty_subsystem_hp": 30
+        },
+        {
+            "id": "INC_11_POWER_BUS_FIRE_ISOLATION",
+            "target_station": "MODULE_03_SW",
+            "alarm_title": "ŁUK ELEKTRYCZNY NA ROZDZIELACZU OSŁON",
+            "terminal_alert": "PROCEDURA AWARYJNA: Stopienie izolacji na szynie głównej. Odizoluj uszkodzone obwody w Module 03.",
+            "repair_time_seconds": 30,
+            "penalty_hull_hp": 18,
+            "penalty_subsystem_hp": 32
+        },
+        {
+            "id": "INC_12_FINAL_SHUTDOWN_AUTH",
+            "target_station": "MODULE_04_AI",
+            "alarm_title": "AUTORYZACJA AWARYJNEGO ZRZUTU MOCY",
+            "terminal_alert": "PROCEDURA AWARYJNA: Ryzyko eksplozji przegrzanego reaktora. Wprowadź klucz autoryzacji w Module 04.",
+            "repair_time_seconds": 30,
+            "penalty_hull_hp": 20,
+            "penalty_subsystem_hp": 35
+        }
+    ]
+}

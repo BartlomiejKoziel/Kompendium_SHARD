@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="pl" data-theme="dark">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>TRUTHWATCHER // PANEL MG</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+    <style>
+        :root {
+            --pico-font-family: Consolas, "Space Mono", "JetBrains Mono", monospace;
+            --pico-primary: #ffba38;
+            --pico-primary-hover: #ffd79b;
+            --pico-font-size: 16px;
+            --tw-bg: #0d0f12;
+            --tw-card: #16181d;
+            --tw-line: #514532;
+        }
+
+        html {
+            font-size: 16px;
+        }
+
+        body {
+            background-color: var(--tw-bg);
+            color: #e0e2ec;
+        }
+
+        main.page {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 16px 14px 32px;
+        }
+
+        .header-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 2px solid var(--tw-line);
+            padding-bottom: 12px;
+            margin-bottom: 16px;
+        }
+
+        .header-bar h1 {
+            margin: 0;
+            color: #ffba38;
+            font-size: 1.45rem;
+            letter-spacing: 0.04em;
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-bottom: 18px;
+        }
+
+        .step-pill {
+            padding: 9px 4px;
+            border-radius: 8px;
+            border: 1px solid #2d3139;
+            font-size: 0.85rem;
+            font-weight: bold;
+            color: #9e8e78;
+            background: #12141a;
+            text-align: center;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .step-pill.active {
+            border-color: #ffba38;
+            color: #ffba38;
+            background: #2a1e08;
+        }
+
+        .step-pill.done {
+            border-color: #59fa7e;
+            color: #59fa7e;
+            background: #0d2215;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 0.82rem;
+            font-weight: bold;
+            margin: 0 4px 4px 0;
+            white-space: nowrap;
+        }
+
+        .badge-green {
+            background: #003912;
+            color: #59fa7e;
+            border: 1px solid #59fa7e;
+        }
+
+        .badge-amber {
+            background: #4a2800;
+            color: #ffba38;
+            border: 1px solid #ffba38;
+        }
+
+        .badge-red {
+            background: #600005;
+            color: #ffb4ab;
+            border: 1px solid #ffb4ab;
+        }
+
+        .badge-blue {
+            background: #00363d;
+            color: #00daf3;
+            border: 1px solid #00daf3;
+        }
+
+        .badge-gray {
+            background: #2a2d33;
+            color: #c4c6cf;
+            border: 1px solid #6b6e76;
+        }
+
+        article.card {
+            background: var(--tw-card);
+            border: 1px solid #2d3139;
+            border-radius: 8px;
+            padding: 18px;
+            margin-bottom: 16px;
+        }
+
+        article.card h2 {
+            margin: 0 0 10px;
+            color: #ffba38;
+            font-size: 1.15rem;
+        }
+
+        .module-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 12px;
+            margin-bottom: 8px;
+        }
+
+        .module-card {
+            background: #101218;
+            border: 1px solid #2d3139;
+            border-radius: 8px;
+            padding: 14px;
+            min-height: 120px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .module-card strong {
+            font-size: 1.05rem;
+        }
+
+        .module-telemetry {
+            color: #00daf3;
+            font-size: 0.85rem;
+            font-weight: bold;
+            margin-top: 8px;
+            padding: 4px 8px;
+            background: #0a1720;
+            border-radius: 4px;
+            border: 1px solid #14384a;
+            display: inline-block;
+        }
+
+        .module-telemetry:empty {
+            display: none;
+        }
+
+        .terminals-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        @media (max-width: 900px) {
+            .terminals-grid {
+                grid-template-columns: 1fr;
+            }
+
+            html {
+                font-size: 15px;
+            }
+        }
+
+        .terminal-box,
+        .chat-box {
+            background: #090a0d;
+            border: 1px solid #2d3139;
+            border-radius: 8px;
+            padding: 12px;
+            height: 32vh;
+            min-height: 180px;
+            max-height: 320px;
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+
+        .terminal-box {
+            font-size: 0.85rem;
+            line-height: 1.4;
+            color: #79d590;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+
+        .chat-box {
+            font-size: 0.92rem;
+            margin-bottom: 10px;
+        }
+
+        .chat-msg {
+            margin-bottom: 6px;
+            padding: 6px 10px;
+            border-radius: 4px;
+            line-height: 1.35;
+        }
+
+        .chat-from-gm {
+            background: #26241e;
+            border-left: 3px solid #ffba38;
+            color: #ffd79b;
+        }
+
+        .chat-from-players {
+            background: #16241b;
+            border-left: 3px solid #59fa7e;
+            color: #c4eed0;
+        }
+
+        .chat-from-system {
+            background: #1a1e26;
+            border-left: 3px solid #00daf3;
+            color: #a6eeff;
+        }
+
+        /* Responsywny composer czatu */
+        .chat-composer {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .chat-composer-row {
+            display: flex;
+            gap: 8px;
+            align-items: stretch;
+        }
+
+        .chat-composer select,
+        .chat-composer input {
+            margin-bottom: 0 !important;
+        }
+
+        .chat-composer select {
+            width: 140px;
+            min-width: 130px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            background: #1a1e26;
+            color: #ffba38;
+            border-color: #514532;
+        }
+
+        .chat-composer input[type="text"] {
+            flex: 1;
+            min-width: 0;
+            font-size: 0.9rem;
+        }
+
+        .chat-composer button {
+            margin-bottom: 0 !important;
+            white-space: nowrap;
+            padding: 0 16px;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 550px) {
+            .chat-composer select {
+                width: 100%;
+            }
+
+            .chat-composer-row.top-row {
+                display: flex;
+            }
+        }
+
+        .incident-banner {
+            background: #600005;
+            border: 1px solid #ffb4ab;
+            color: #ffdad6;
+            padding: 14px;
+            border-radius: 8px;
+            margin-bottom: 14px;
+        }
+
+        .hp-block {
+            margin-bottom: 12px;
+        }
+
+        .hp-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 5px;
+            font-weight: bold;
+            font-size: 0.92rem;
+        }
+
+        .hp-track {
+            position: relative;
+            height: 16px;
+            background: #2a2d33;
+            border: 1px solid #514532;
+            padding: 2px;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .hp-track.hull {
+            height: 22px;
+        }
+
+        .hp-fill {
+            height: 100%;
+            background: #59fa7e;
+            border-radius: 2px;
+            transition: width 0.3s ease;
+        }
+
+        .hp-fill.warn {
+            background: #ffba38;
+        }
+
+        .hp-fill.crit {
+            background: #ff5252;
+            animation: critPulse 1.5s infinite ease-in-out;
+        }
+
+        .hp-fill.dead {
+            background: #646464;
+        }
+
+        .hp-fill.alarm {
+            box-shadow: 0 0 8px #ffb4ab;
+        }
+
+        @keyframes critPulse {
+
+            0%,
+            100% {
+                filter: brightness(1);
+            }
+
+            50% {
+                filter: brightness(1.4);
+            }
+        }
+
+        .hp-floor {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            margin-left: -1px;
+            background: #ffba38;
+            box-shadow: 0 0 6px #ffba38;
+            pointer-events: none;
+            display: none;
+            z-index: 2;
+        }
+
+        .hp-floor.on {
+            display: block;
+        }
+
+        .hp-subs {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+
+        @media (max-width: 700px) {
+            .hp-subs {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .nav-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 14px;
+        }
+
+        button {
+            font-weight: bold;
+        }
+
+        label {
+            font-size: 0.92rem;
+        }
+
+        table {
+            font-size: 0.9rem;
+        }
+
+        .hint {
+            color: #9e8e78;
+            font-size: 0.9rem;
+            margin: 0 0 12px;
+        }
+
+        .btn-cta-active {
+            background: #00505b !important;
+            border: 2px solid #00daf3 !important;
+            color: #00daf3 !important;
+            box-shadow: 0 0 14px rgba(0, 218, 243, 0.45);
+            font-size: 0.95rem !important;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .btn-cta-active:hover {
+            background: #006877 !important;
+            box-shadow: 0 0 20px rgba(0, 218, 243, 0.7);
+        }
+
+        .btn-cta-ready {
+            background: #003912 !important;
+            border: 2px solid #59fa7e !important;
+            color: #59fa7e !important;
+            box-shadow: 0 0 16px rgba(89, 250, 126, 0.5);
+            font-size: 1rem !important;
+            font-weight: bold;
+            cursor: pointer;
+            animation: pulseReady 2s infinite ease-in-out;
+            transition: all 0.25s ease;
+        }
+
+        .btn-cta-ready:hover {
+            background: #00521c !important;
+            box-shadow: 0 0 24px rgba(89, 250, 126, 0.8);
+        }
+
+        @keyframes pulseReady {
+
+            0%,
+            100% {
+                box-shadow: 0 0 12px rgba(89, 250, 126, 0.35);
+            }
+
+            50% {
+                box-shadow: 0 0 22px rgba(89, 250, 126, 0.75);
+            }
+        }
+
+        .btn-cta-idle {
+            background: #1c2026 !important;
+            border: 1px solid #424750 !important;
+            color: #9ba0aa !important;
+        }
+    </style>
+</head>
+
+<body>
+    <main class="page">
+        <header class="header-bar">
+            <div>
+                <h1>TRUTHWATCHER</h1>
+                <small style="color: #9e8e78;">Panel Mistrza Gry — SHARD</small>
+            </div>
+            <div>
+                <span id="badge-phase" class="status-badge badge-amber">ŁADOWANIE...</span>
+                <span id="badge-usb" class="status-badge badge-amber">USB: …</span>
+            </div>
+        </header>
+
+        <nav class="steps" aria-label="Kroki sesji">
+            <span id="pill-1" class="step-pill active">1. Scenariusz</span>
+            <span id="pill-2" class="step-pill">2. Test radia</span>
+            <span id="pill-3" class="step-pill">3. Rozgrywka</span>
+        </nav>
+
+        <!-- KROK 1: wybór JSON -->
+        <section id="view-select">
+            <article class="card">
+                <h2>Wybór scenariusza</h2>
+                <p class="hint">Najpierw wskaż plik scenariusza z komputera gry. Test radia i uzbrojenie będą w
+                    kolejnych krokach.</p>
+                <label for="select-scenario">Plik scenariusza</label>
+                <select id="select-scenario">
+                    <option value="">Wczytywanie listy…</option>
+                </select>
+                <small id="arm-feedback" style="display: block; margin-top: 8px;"></small>
+                <hr>
+                <h2>Bramka USB</h2>
+                <p class="hint">HERALD nasłuchuje linii <code>[GATEWAY]</code> i <code>STATUS|</code>. Jeśli
+                    auto-wykrywanie nic nie znajdzie, wybierz COM ręcznie.</p>
+                <label for="select-com">Port COM</label>
+                <select id="select-com" class="select-com">
+                    <option value="">Wczytywanie portów…</option>
+                </select>
+                <small id="com-feedback" style="display: block; margin-top: 8px;"></small>
+                <div class="nav-row">
+                    <button id="btn-detect-com" class="btn-detect-com" type="button">Wykryj Gateway</button>
+                    <button id="btn-connect-com" class="btn-connect-com secondary" type="button">Połącz z
+                        wybranym</button>
+                </div>
+                <div class="nav-row">
+                    <button id="btn-goto-preflight" type="button">Dalej — test radia</button>
+                </div>
+            </article>
+        </section>
+
+        <!-- KROK 2: Pre-Flight + uzbrojenie -->
+        <section id="view-preflight" hidden>
+            <article class="card">
+                <h2>Test radia (Pre-Flight)</h2>
+                <p class="hint">
+                    Scenariusz: <strong id="txt-chosen-file">—</strong>. <br>
+                    Seria PING/PONG do czterech modułów. Sygnał stabilny ≥ 95% PDR, graniczny 80–94%, niestabilny poniżej
+                    80%.
+                </p>
+                <div class="nav-row" style="margin-top: 14px; gap: 10px;">
+                    <button id="btn-preflight" class="btn-cta-active" type="button">Uruchom test radia</button>
+                    <button id="btn-arm-session" class="btn-cta-idle secondary" type="button">Uzbrój sesję i otwórz
+                        pulpit</button>
+                    <button id="btn-back-select" type="button" class="secondary">Wstecz</button>
+                </div>
+                <small id="preflight-feedback" style="display: block; margin: 12px 0;"></small>
+                <div style="overflow-x: auto;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Moduł</th>
+                                <th>PDR</th>
+                                <th>Śr. RTT</th>
+                                <th>Max RTT</th>
+                                <th>Próby 1/2/3/4</th>
+                                <th>Ocena</th>
+                                <th>Zalecenie</th>
+                            </tr>
+                        </thead>
+                        <tbody id="preflight-body">
+                            <tr>
+                                <td colspan="7">Brak wyników — odpal test przed rozstawieniem w terenie.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </article>
+        </section>
+
+        <!-- KROK 3: pulpit rozgrywki -->
+        <section id="view-game" hidden>
+            <div id="incident-banner" class="incident-banner" style="display: none;">
+                <div
+                    style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+                    <div>
+                        <strong style="font-size: 1.15rem;">Aktywna awaria: <span
+                                id="incident-title">---</span></strong><br>
+                        <small>Cel: <strong id="incident-target">---</strong> · czas: <strong
+                                id="incident-time">--s</strong>
+                            · do następnej: <span id="txt-next-inc">—</span></small>
+                    </div>
+                    <button id="btn-quick-repair" type="button"
+                        style="background: #003912; border-color: #59fa7e; color: #59fa7e;">
+                        Napraw (RESET)
+                    </button>
+                </div>
+            </div>
+
+            <article class="card">
+                <h2>Punkty życia statku</h2>
+                <div class="hp-block">
+                    <div class="hp-head">
+                        <span id="hp-hull-label">KADŁUB</span>
+                        <span id="hp-hull-val">100%</span>
+                    </div>
+                    <div class="hp-track hull">
+                        <div id="hp-hull-fill" class="hp-fill" style="width: 100%;"></div>
+                        <div id="hp-hull-floor" class="hp-floor"></div>
+                    </div>
+                </div>
+                <div id="hp-subs" class="hp-subs"></div>
+            </article>
+
+            <article class="card">
+                <h2>Sterowanie awariami</h2>
+                <p class="hint" id="txt-scenario-live">Scenariusz: —</p>
+                <div class="grid">
+                    <button id="btn-trigger" type="button"
+                        style="background: #4a2800; border-color: #ffba38; color: #ffba38;">
+                        Wywołaj kolejną awarię
+                    </button>
+                    <button id="btn-repair" type="button"
+                        style="background: #003912; border-color: #59fa7e; color: #59fa7e;">
+                        Napraw bieżącą (RESET)
+                    </button>
+                </div>
+                <small id="control-feedback" style="display: block; margin-top: 10px;"></small>
+            </article>
+
+            <h2 style="color: #ffba38; font-size: 1.15rem; margin: 8px 0 12px;">Moduły w terenie</h2>
+            <div class="module-grid">
+                <div class="module-card">
+                    <div>
+                        <div style="display: flex; justify-content: space-between; gap: 8px;">
+                            <strong>M01 START</strong>
+                            <span id="m01-online" class="status-badge badge-gray">BRAK SYGNAŁU</span>
+                        </div>
+                        <small style="color: #9e8e78;">Kluczyk / koguty 12V</small>
+                        <div style="margin-top: 8px; font-size: 0.95rem;">Stan: <strong id="m01-state">---</strong>
+                        </div>
+                    </div>
+                    <div id="m01-telemetry" class="module-telemetry"></div>
+                </div>
+                <div class="module-card">
+                    <div>
+                        <div style="display: flex; justify-content: space-between; gap: 8px;">
+                            <strong>M02 RADAR</strong>
+                            <span id="m02-online" class="status-badge badge-gray">BRAK SYGNAŁU</span>
+                        </div>
+                        <small style="color: #9e8e78;">Enkodery + suwak 3D</small>
+                        <div style="margin-top: 8px; font-size: 0.95rem;">Stan: <strong id="m02-state">---</strong>
+                        </div>
+                    </div>
+                    <div id="m02-telemetry" class="module-telemetry"></div>
+                </div>
+                <div class="module-card">
+                    <div>
+                        <div style="display: flex; justify-content: space-between; gap: 8px;">
+                            <strong>M03 POWER</strong>
+                            <span id="m03-online" class="status-badge badge-gray">BRAK SYGNAŁU</span>
+                        </div>
+                        <small style="color: #9e8e78;">Hebelki XOR + WS2812B</small>
+                        <div style="margin-top: 8px; font-size: 0.95rem;">Stan: <strong id="m03-state">---</strong>
+                        </div>
+                    </div>
+                    <div id="m03-telemetry" class="module-telemetry"></div>
+                </div>
+                <div class="module-card">
+                    <div>
+                        <div style="display: flex; justify-content: space-between; gap: 8px;">
+                            <strong>M04 AI</strong>
+                            <span id="m04-online" class="status-badge badge-gray">BRAK SYGNAŁU</span>
+                        </div>
+                        <small style="color: #9e8e78;">Komputer pokładowy · 3x TM1637</small>
+                        <div style="margin-top: 8px; font-size: 0.95rem;">Stan: <strong id="m04-state">---</strong>
+                        </div>
+                    </div>
+                    <div id="m04-telemetry" class="module-telemetry"></div>
+                </div>
+            </div>
+
+            <div class="terminals-grid" style="margin-top: 16px;">
+                <article class="card" style="margin-bottom: 0;">
+                    <h2>Czat z mostkiem</h2>
+                    <div id="chat-box" class="chat-box">
+                        <small style="color: #777;">Brak wiadomości.</small>
+                    </div>
+                    <div class="chat-composer">
+                        <div class="chat-composer-row top-row">
+                            <input type="text" id="input-sender" maxlength="20" value="MISTRZ GRY"
+                                placeholder="PODPIS (MAX 20 ZNAKÓW)" aria-label="Nadawca komunikatu"
+                                style="text-transform: uppercase; font-weight: bold; letter-spacing: 0.5px;">
+                        </div>
+                        <div class="chat-composer-row">
+                            <input type="text" id="input-chat" placeholder="Rozkaz lub podpowiedź dla załogi…">
+                            <button id="btn-send-chat" type="button">Wyślij</button>
+                        </div>
+                    </div>
+                </article>
+                <article class="card" style="margin-bottom: 0;">
+                    <h2>Logi gry</h2>
+                    <div id="terminal-logs" class="terminal-box">Wczytywanie logów…</div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

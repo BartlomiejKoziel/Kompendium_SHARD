@@ -1,0 +1,182 @@
+// SZABLON SCENARIUSZA LIGHTWEAVE
+// 1. Skopiuj ten plik, np. na "szpital_noc.json".
+// 2. Wypełnij puste pola. Nie ładuj tego pliku do gry — HERALD startuje z debug_scenario.json.
+// 3. Komentarze // możesz zostawić, parser je pomija. Zbędny przecinek na końcu listy też przejdzie.
+// 4. Układ mostka jest stały. Tu zmieniasz TYLKO napisy, HP i czasy. Firmware / MODE — nie.
+
+{
+  // Unikalny kod pliku, bez spacji. Przykład: "SZPITAL_NOC_01" albo "SPACESHIP_EXPLORER_01"
+  "scenario_id": "",
+
+  // Zostaw "INCIDENT_SIMULATOR" — to jedyny tryb silnika na dziś
+  "game_mode": "INCIDENT_SIMULATOR",
+
+  // Belka u góry okna. Przykład: "ARES-OS // BRIDGE COMMAND" albo "OIOM // DYŻUR NOCNY"
+  "header_title": "",
+
+  // Pierwsza linia w terminalu po starcie aplikacji (jeszcze przed kluczykiem)
+  "startup_message": "",
+
+  // Nagłówek środkowej konsoli. Przykład: "TERMINAL // LOGI OPERACYJNE"
+  "console_title": "",
+
+  "vitals": {
+    // Etykieta długiego paska na górze. Przykład: "INTEGRALNOŚĆ KADŁUBA" albo "STAN PACJENTA"
+    "hull_label": "",
+    // Liczba 0–100. Zwykle 100. Przy 0 = Game Over (kadłub)
+    "initial_hull_hp": 0,
+
+    // Trzy krótkie paski. Kolejność listy = lewy, środkowy, prawy.
+    // station_id mówi, który moduł stoi za tym paskiem (kara HP idzie na ten ID).
+    "subsystems": [
+      {
+        // Lewy pasek = kafelek comms
+        "station_id": "MODULE_04_AI",
+        "label": "",
+        "initial_hp": 0
+      },
+      {
+        // Środkowy pasek = kafelek zasilania
+        "station_id": "MODULE_03_SW",
+        "label": "",
+        "initial_hp": 0
+      },
+      {
+        // Prawy pasek = kafelek radaru
+        "station_id": "MODULE_02_POTEN",
+        "label": "",
+        "initial_hp": 0
+      }
+    ]
+  },
+
+  "stations": [
+    {
+      // ID sprzętu — NIE ZMIENIAJ. To Moduł 01 (kluczyk, koguty, kafelek alarmu).
+      "station_id": "MODULE_01_START",
+      // Kafelek mostka. Układ XAML jest stały — nie zmieniaj. alarm / radar / power / comms
+      "widget": "alarm",
+      // Nagłówek czerwonego alarmu. Przykład: "AWARIA KRYTYCZNA"
+      "title": "",
+      // Drobny kod w rogu. Przykład: "SYS.ID: ALRM-99-X"
+      "system_id_label": "",
+      "texts": {
+        // Zielony stan spoczynku. Przykład: "STATUS: NOMINALNY"
+        "nominal_status": "",
+        // Przykład: "WSZYSTKIE PODSYSTEMY SPRAWNE"
+        "nominal_subtitle": "",
+        // Doklejane do zegara mm:ss. Przykład: "DO KATASTROFY"
+        "countdown_suffix": ""
+      }
+    },
+    {
+      // Moduł 02: enkodery + suwak, kafelek radaru. ID sprzętu — nie zmieniaj.
+      "station_id": "MODULE_02_POTEN",
+      "widget": "radar",
+      // Przykład: "NAV-SYS // SECTOR SCAN"
+      "title": "",
+      "system_id_label": "",
+      "texts": {
+        // Spoczynek. Przykład: "COORD: [ X: -- // Y: -- // Z: -- ]"
+        "coord_idle": "",
+        // W trakcie zagadki. Wstawki: {x} {y} {z} = liczby z modułu 0–100
+        // Przykład: "COORD: [ X: {x} // Y: {y} // Z: {z} ]"
+        "coord_live": "",
+        "coord_solved": "",
+        "coord_destroyed": "",
+        // {s} = sekundy do końca czasu. Przykład: "AWARIA: DRYF WEKTORA ({s}s)"
+        "coord_incident": ""
+      }
+    },
+    {
+      // Moduł 03: 6 hebelków XOR. ID sprzętu — nie zmieniaj.
+      "station_id": "MODULE_03_SW",
+      "widget": "power",
+      "title": "",
+      "system_id_label": "",
+      "texts": {
+        "energy_label": "",
+        "rails_label": "",
+        "rails_wait": "",
+        // {a}…{f} = sześć hebelków, każdy "0" albo "1". Przykład: "Szyny: {a} {b} {c} {d} {e} {f}"
+        "rails_live": "",
+        "status_online": "",
+        "status_alarm": "",
+        "status_solved": "",
+        "status_destroyed": "",
+        "destroyed_header": "",
+        "destroyed_detail": ""
+      }
+    },
+    {
+      // Moduł 04: trzy liczby TM1637, kafelek comms/AI. ID sprzętu — nie zmieniaj.
+      "station_id": "MODULE_04_AI",
+      "widget": "comms",
+      "title": "",
+      "system_id_label": "",
+      "texts": {
+        // Nagłówek paska serii (domyślnie "SYNCHRONIZACJA RDZENIA:"):
+        "streak_header": "",
+        // Wspólny prefiks węzłów (np. "KANAŁ" -> "KANAŁ 01", "KANAŁ 02", "KANAŁ 03" lub szablon "KANAŁ {n}"):
+        "node_label": "",
+        // LUB dedykowane napisy dla każdego wyświetlacza z osobna (domyślnie "WĘZEŁ 01", "WĘZEŁ 02", "WĘZEŁ 03"):
+        "channel_1": "",
+        "channel_2": "",
+        "channel_3": "",
+        "core_idle": "",
+        // {n} = długość serii 0–6. Przykład: "RDZEŃ SI: KALIBRACJA  •  SERIA {n}/6"
+        "core_calibrating": "",
+        "core_wrong": "",
+        "core_solved": "",
+        // {s} = sekundy. Przykład: "RDZEŃ SI: AWARIA  •  {s}s NA NAPRAWĘ"
+        "core_incident": "",
+        "core_destroyed": ""
+      }
+    }
+  ],
+
+  "game_over": {
+    "headline": "",
+    "subtitle": "",
+    "footer": "",
+    // Status na belce po końcu gry. Przykład: "STATUS: KATASTROFA"
+    "header_status": "",
+    "reason_hull_zero": "",
+    "reason_all_subsystems_zero": "",
+    "reason_no_stations": ""
+  },
+
+  "incident_generator": {
+    // Wypełnij ALBO sekundy (test biurkowy) ALBO minuty (gra terenowa).
+    // Jeśli min_interval_seconds > 0, minuty są ignorowane.
+    // Przykład testu: 20 i 30. Przykład LARP: zostaw 0 tu i wpisz minuty niżej.
+    "min_interval_seconds": 0,
+    "max_interval_seconds": 0,
+    "min_interval_minutes": 0,
+    "max_interval_minutes": 0,
+
+    // Domyślny czas na naprawę, gdy awaria w puli nie ma własnego pola. Przykład: 45 (test) albo 600 (10 min)
+    "default_repair_time_seconds": 0,
+    "default_penalty_hull_hp": 0,
+    "default_penalty_subsystem_hp": 0,
+    // Przy tylu sekundach na zegarze wracają koguty. Przykład: 15 (test) albo 60
+    "panic_mode_seconds": 0
+  },
+
+  "incidents": [
+    {
+      // Dowolny kod awarii, bez spacji. Przykład: "INC_REACTOR_OVERHEAT"
+      "id": "",
+      // MUSI być jedno z: MODULE_02_POTEN / MODULE_03_SW / MODULE_04_AI
+      // (Module 01 nie ma zagadki do naprawy)
+      "target_station": "",
+      // Krótki tytuł na czerwonym kafelku i w kafelku stacji
+      "alarm_title": "",
+      // Zdanie w terminalu dla graczy
+      "terminal_alert": "",
+      "repair_time_seconds": 0,
+      "penalty_hull_hp": 0,
+      "penalty_subsystem_hp": 0
+    }
+  ]
+}

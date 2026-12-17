@@ -1,0 +1,120 @@
+<UserControl x:Class="HERALD.Widgets.TopVitalsWidget"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" 
+             d:DesignHeight="160" d:DesignWidth="1100"
+             FontFamily="Consolas, Space Mono, JetBrains Mono, Courier New">
+
+    <UserControl.Resources>
+        <SolidColorBrush x:Key="SurfaceHigh" Color="#121418"/>
+        <SolidColorBrush x:Key="SurfaceVariant" Color="#22252A"/>
+        <SolidColorBrush x:Key="OutlineVariant" Color="#514532"/>
+        <SolidColorBrush x:Key="OutlineColor" Color="#9E8E78"/>
+        <SolidColorBrush x:Key="AmberPrimary" Color="#FFBA38"/>
+        <SolidColorBrush x:Key="CyanSecondary" Color="#00DAF3"/>
+        <SolidColorBrush x:Key="GreenTertiary" Color="#59FA7E"/>
+        <SolidColorBrush x:Key="RedError" Color="#FFB4AB"/>
+    </UserControl.Resources>
+
+    <StackPanel>
+        <!-- ==================== GŁÓWNY PASEK ŻYCIA STATKU ==================== -->
+        <Border Background="{StaticResource SurfaceHigh}" BorderBrush="{StaticResource OutlineVariant}" BorderThickness="2" Padding="16,10" Margin="0,0,0,10" CornerRadius="3">
+            <Border.Effect>
+                <DropShadowEffect Color="#FFBA38" BlurRadius="8" ShadowDepth="0" Opacity="0.3"/>
+            </Border.Effect>
+            <StackPanel>
+                <DockPanel Margin="0,0,0,6">
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <TextBlock Text="🛡 " FontSize="16" Foreground="{StaticResource AmberPrimary}" VerticalAlignment="Center"/>
+                        <TextBlock x:Name="TxtHullLabel" Text="INTEGRALNOŚĆ KADŁUBA STATKU" FontSize="14" FontWeight="Bold" Foreground="{StaticResource AmberPrimary}"/>
+                    </StackPanel>
+                    <TextBlock x:Name="TxtHullHp" Text="100%" FontSize="18" FontWeight="Bold" Foreground="{StaticResource GreenTertiary}" HorizontalAlignment="Right"/>
+                </DockPanel>
+                <Border Background="{StaticResource SurfaceVariant}" BorderBrush="{StaticResource OutlineColor}" BorderThickness="1.5" Height="24" Padding="2" CornerRadius="2">
+                    <Grid x:Name="HullBarHost" SizeChanged="BarHost_SizeChanged">
+                        <ProgressBar x:Name="PbHullHp" Value="100" Maximum="100" Background="Transparent" Foreground="{StaticResource GreenTertiary}" BorderThickness="0"/>
+                        <Canvas IsHitTestVisible="False">
+                            <Rectangle x:Name="HullFloorMark" Width="3" Fill="#FFBA38" Visibility="Collapsed"/>
+                        </Canvas>
+                    </Grid>
+                </Border>
+            </StackPanel>
+        </Border>
+
+        <!-- ==================== 3 WIĘKSZE KAFELKI PODSYSTEMÓW ==================== -->
+        <Grid Height="78">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="10"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="10"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- 1. PODSYSTEM 1: TLEN -->
+            <Border x:Name="BorderO2" Grid.Column="0" Background="{StaticResource SurfaceHigh}" BorderBrush="{StaticResource GreenTertiary}" BorderThickness="2" Padding="14,8" CornerRadius="3">
+                <StackPanel VerticalAlignment="Center">
+                    <DockPanel Margin="0,0,0,6">
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <TextBlock x:Name="TxtO2Icon" Text="✔ " FontSize="14" Foreground="{StaticResource GreenTertiary}" FontWeight="Bold"/>
+                            <TextBlock x:Name="TxtO2Label" Text="POZIOM TLENU" FontSize="12" FontWeight="Bold" Foreground="{StaticResource GreenTertiary}"/>
+                        </StackPanel>
+                        <TextBlock x:Name="TxtO2Percent" Text="100%" FontSize="14" FontWeight="Bold" Foreground="{StaticResource GreenTertiary}" HorizontalAlignment="Right"/>
+                    </DockPanel>
+                    <Border Background="{StaticResource SurfaceVariant}" BorderBrush="{StaticResource OutlineColor}" BorderThickness="1" Height="14" Padding="1.5" CornerRadius="2">
+                        <Grid x:Name="O2BarHost" SizeChanged="BarHost_SizeChanged">
+                            <ProgressBar x:Name="PbO2" Value="100" Maximum="100" Background="Transparent" Foreground="{StaticResource GreenTertiary}" BorderThickness="0"/>
+                            <Canvas IsHitTestVisible="False">
+                                <Rectangle x:Name="O2FloorMark" Width="3" Fill="#FFBA38" Visibility="Collapsed"/>
+                            </Canvas>
+                        </Grid>
+                    </Border>
+                </StackPanel>
+            </Border>
+
+            <!-- 2. PODSYSTEM 2: ZASILANIE -->
+            <Border x:Name="BorderPower" Grid.Column="2" Background="{StaticResource SurfaceHigh}" BorderBrush="{StaticResource GreenTertiary}" BorderThickness="2" Padding="14,8" CornerRadius="3">
+                <StackPanel VerticalAlignment="Center">
+                    <DockPanel Margin="0,0,0,6">
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <TextBlock x:Name="TxtPowerIcon" Text="✔ " FontSize="14" Foreground="{StaticResource GreenTertiary}" FontWeight="Bold"/>
+                            <TextBlock x:Name="TxtPowerLabel" Text="SIEĆ ZASILANIA" FontSize="12" FontWeight="Bold" Foreground="{StaticResource GreenTertiary}"/>
+                        </StackPanel>
+                        <TextBlock x:Name="TxtPowerPercent" Text="100%" FontSize="14" FontWeight="Bold" Foreground="{StaticResource GreenTertiary}" HorizontalAlignment="Right"/>
+                    </DockPanel>
+                    <Border Background="{StaticResource SurfaceVariant}" BorderBrush="{StaticResource OutlineColor}" BorderThickness="1" Height="14" Padding="1.5" CornerRadius="2">
+                        <Grid x:Name="PowerBarHost" SizeChanged="BarHost_SizeChanged">
+                            <ProgressBar x:Name="PbPower" Value="100" Maximum="100" Background="Transparent" Foreground="{StaticResource GreenTertiary}" BorderThickness="0"/>
+                            <Canvas IsHitTestVisible="False">
+                                <Rectangle x:Name="PowerFloorMark" Width="3" Fill="#FFBA38" Visibility="Collapsed"/>
+                            </Canvas>
+                        </Grid>
+                    </Border>
+                </StackPanel>
+            </Border>
+
+            <!-- 3. PODSYSTEM 3: NAPĘD -->
+            <Border x:Name="BorderPropulsion" Grid.Column="4" Background="{StaticResource SurfaceHigh}" BorderBrush="{StaticResource GreenTertiary}" BorderThickness="2" Padding="14,8" CornerRadius="3">
+                <StackPanel VerticalAlignment="Center">
+                    <DockPanel Margin="0,0,0,6">
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <TextBlock x:Name="TxtPropulsionIcon" Text="✔ " FontSize="14" Foreground="{StaticResource GreenTertiary}" FontWeight="Bold"/>
+                            <TextBlock x:Name="TxtPropulsionLabel" Text="NAPĘD" FontSize="12" FontWeight="Bold" Foreground="{StaticResource GreenTertiary}"/>
+                        </StackPanel>
+                        <TextBlock x:Name="TxtPropulsionPercent" Text="100%" FontSize="14" FontWeight="Bold" Foreground="{StaticResource GreenTertiary}" HorizontalAlignment="Right"/>
+                    </DockPanel>
+                    <Border Background="{StaticResource SurfaceVariant}" BorderBrush="{StaticResource OutlineColor}" BorderThickness="1" Height="14" Padding="1.5" CornerRadius="2">
+                        <Grid x:Name="PropulsionBarHost" SizeChanged="BarHost_SizeChanged">
+                            <ProgressBar x:Name="PbPropulsion" Value="100" Maximum="100" Background="Transparent" Foreground="{StaticResource GreenTertiary}" BorderThickness="0"/>
+                            <Canvas IsHitTestVisible="False">
+                                <Rectangle x:Name="PropulsionFloorMark" Width="3" Fill="#FFBA38" Visibility="Collapsed"/>
+                            </Canvas>
+                        </Grid>
+                    </Border>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </StackPanel>
+</UserControl>

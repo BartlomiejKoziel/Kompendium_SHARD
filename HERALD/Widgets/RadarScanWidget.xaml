@@ -1,0 +1,83 @@
+<UserControl x:Class="HERALD.Widgets.RadarScanWidget"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" 
+             d:DesignHeight="260" d:DesignWidth="360"
+             FontFamily="Consolas, Space Mono, JetBrains Mono, Courier New">
+
+    <UserControl.Resources>
+        <SolidColorBrush x:Key="SurfaceLowest" Color="#0C0E11"/>
+        <SolidColorBrush x:Key="SurfaceVariant" Color="#333538"/>
+        <SolidColorBrush x:Key="OutlineVariant" Color="#514532"/>
+        <SolidColorBrush x:Key="OutlineColor" Color="#9E8E78"/>
+        <SolidColorBrush x:Key="CyanSecondary" Color="#00DAF3"/>
+        <SolidColorBrush x:Key="RedError" Color="#FFB4AB"/>
+    </UserControl.Resources>
+
+    <Border Background="{StaticResource SurfaceLowest}" BorderBrush="{StaticResource CyanSecondary}" BorderThickness="0,4,0,0" Padding="12">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- Nagłówek -->
+            <Border Grid.Row="0" BorderBrush="{StaticResource OutlineVariant}" BorderThickness="0,0,0,1" Margin="0,0,0,6" Padding="0,0,0,4">
+                <DockPanel>
+                    <TextBlock x:Name="TxtTitle" Text="NAV-SYS // SECTOR SCAN" FontSize="11" FontWeight="Bold" Foreground="{StaticResource CyanSecondary}"/>
+                    <TextBlock x:Name="TxtSystemId" Text="SYS.ID: NAV-01-A" FontSize="9" Foreground="{StaticResource OutlineColor}" HorizontalAlignment="Right"/>
+                </DockPanel>
+            </Border>
+
+            <!-- Środkowy widok: Tarcza radaru 2D (X/Y) + Pionowy słupek suwaka (Z) -->
+            <Grid Grid.Row="1" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,2">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="20"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- 1. Siatka Radaru 2D (160×160) -->
+                <Grid Grid.Column="0" Width="160" Height="160" HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <Canvas Width="160" Height="160">
+                        <Ellipse Width="160" Height="160" Stroke="{StaticResource CyanSecondary}" StrokeThickness="1.5"/>
+                        <Ellipse Width="110" Height="110" Canvas.Left="25" Canvas.Top="25" Stroke="{StaticResource CyanSecondary}" StrokeThickness="1" Opacity="0.3"/>
+                        <Ellipse Width="60" Height="60" Canvas.Left="50" Canvas.Top="50" Stroke="{StaticResource CyanSecondary}" StrokeThickness="1" Opacity="0.3"/>
+                        <Line X1="0" Y1="80" X2="160" Y2="80" Stroke="{StaticResource CyanSecondary}" StrokeThickness="1" Opacity="0.4"/>
+                        <Line X1="80" Y1="0" X2="80" Y2="160" Stroke="{StaticResource CyanSecondary}" StrokeThickness="1" Opacity="0.4"/>
+                    </Canvas>
+                    <Ellipse x:Name="PlayerBlip" Width="8" Height="8" HorizontalAlignment="Left" VerticalAlignment="Top"
+                             Margin="76,76,0,0" Fill="{StaticResource CyanSecondary}">
+                        <Ellipse.Effect><DropShadowEffect Color="#00DAF3" BlurRadius="6" ShadowDepth="0"/></Ellipse.Effect>
+                    </Ellipse>
+                </Grid>
+
+                <!-- 2. Pionowy słupek osi Z (Wysokość / Głębokość 0..100) -->
+                <Grid Grid.Column="2" Height="160" Width="46" HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock x:Name="TxtZTop" Text="Z: 100" FontSize="8" FontWeight="Bold" Foreground="{StaticResource OutlineColor}" HorizontalAlignment="Center" Margin="0,0,0,2"/>
+
+                    <Border Grid.Row="1" Width="16" Background="#101218" BorderBrush="{StaticResource OutlineVariant}" BorderThickness="1" CornerRadius="3" Margin="0,1" ClipToBounds="True">
+                        <ProgressBar x:Name="PbZLevel" Orientation="Vertical" Minimum="0" Maximum="100" Value="50"
+                                     Foreground="{StaticResource CyanSecondary}" Background="#1A1C1F" BorderThickness="0"/>
+                    </Border>
+
+                    <TextBlock x:Name="TxtZBottom" Text="Z: 0" FontSize="8" FontWeight="Bold" Foreground="{StaticResource OutlineColor}" HorizontalAlignment="Center" Margin="0,2,0,0"/>
+                </Grid>
+            </Grid>
+
+            <!-- Pasek koordynatów -->
+            <Border Grid.Row="2" Background="{StaticResource SurfaceVariant}" BorderBrush="{StaticResource OutlineVariant}" BorderThickness="1" Padding="6,4" Margin="0,4,0,0">
+                <TextBlock x:Name="TxtCoords" Text="COORD: [ X: -- // Y: -- // Z: -- ]" FontSize="10" FontWeight="Bold" Foreground="{StaticResource CyanSecondary}" HorizontalAlignment="Center"/>
+            </Border>
+        </Grid>
+    </Border>
+</UserControl>

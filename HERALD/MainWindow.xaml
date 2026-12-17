@@ -1,0 +1,129 @@
+<Window x:Class="HERALD.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:widgets="clr-namespace:HERALD.Widgets"
+        mc:Ignorable="d"
+        Title="ARES-OS // BRIDGE COMMAND" 
+        Height="880" Width="1360"
+        Background="#121317"
+        WindowStartupLocation="CenterScreen"
+        WindowState="Maximized"
+        WindowStyle="None"
+        ResizeMode="NoResize"
+        PreviewKeyDown="Window_PreviewKeyDown"
+        FontFamily="Consolas, Space Mono, JetBrains Mono, Courier Prime, Courier New">
+
+    <Window.Resources>
+        <SolidColorBrush x:Key="OutlineVariant" Color="#514532"/>
+        <SolidColorBrush x:Key="AmberPrimary" Color="#FFBA38"/>
+        <SolidColorBrush x:Key="AmberDim" Color="#FFD79B"/>
+        <SolidColorBrush x:Key="GreenTertiary" Color="#59FA7E"/>
+    </Window.Resources>
+
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/> <!-- 0: Header -->
+            <RowDefinition Height="Auto"/> <!-- 1: Top Vitals Bar -->
+            <RowDefinition Height="*"/>    <!-- 2: Główna modularna siatka mostka -->
+        </Grid.RowDefinitions>
+
+        <!-- ==================== 0. HEADER ==================== -->
+        <Border Grid.Row="0" Background="#121317" BorderBrush="{StaticResource OutlineVariant}" BorderThickness="0,0,0,2" Padding="0,0,0,10" Margin="0,0,0,12">
+            <DockPanel>
+                <TextBlock x:Name="TxtBridgeTitle" Text="ARES-OS // BRIDGE COMMAND" FontSize="20" FontWeight="Bold" Foreground="{StaticResource AmberPrimary}">
+                    <TextBlock.Effect>
+                        <DropShadowEffect Color="#FFBA38" BlurRadius="8" ShadowDepth="0" Opacity="0.8"/>
+                    </TextBlock.Effect>
+                </TextBlock>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                    <TextBlock x:Name="TxtClock" Text="--:--:--" FontSize="12" FontWeight="Bold" Foreground="{StaticResource AmberDim}" Margin="0,0,16,0"/>
+                    <Border x:Name="HeaderStatusBadge" Background="#003912" BorderBrush="{StaticResource GreenTertiary}" BorderThickness="1" CornerRadius="3" Padding="6,2">
+                        <TextBlock x:Name="TxtHeaderStatus" Text="STATUS: AKTYWNY ●" FontSize="10" FontWeight="Bold" Foreground="{StaticResource GreenTertiary}"/>
+                    </Border>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <!-- ==================== 1. PASKI ŻYCIA ==================== -->
+        <widgets:TopVitalsWidget x:Name="VitalsBar" Grid.Row="1" Margin="0,0,0,12"/>
+
+        <!-- ==================== 2. GŁÓWNA MODULARNA PRZESTRZEŃ ROBOCZA ==================== -->
+        <Grid Grid.Row="2" Margin="0,0,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="1*"/>    <!-- Lewa kolumna -->
+                <ColumnDefinition Width="12"/>
+                <ColumnDefinition Width="1.35*"/> <!-- Środkowa kolumna -->
+                <ColumnDefinition Width="12"/>
+                <ColumnDefinition Width="1*"/>    <!-- Prawa kolumna -->
+            </Grid.ColumnDefinitions>
+
+            <!-- LEWA KOLUMNA -->
+            <Grid Grid.Column="0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="1*"/>
+                    <RowDefinition Height="10"/>
+                    <RowDefinition Height="1*"/>
+                </Grid.RowDefinitions>
+                <widgets:RadarScanWidget x:Name="RadarWidget" Grid.Row="0"/>
+                <widgets:CommsWidget x:Name="CommsWidget" Grid.Row="2"/>
+            </Grid>
+
+            <!-- ŚRODKOWA KOLUMNA -->
+            <widgets:TerminalConsoleWidget x:Name="ConsoleWidget" Grid.Column="2"/>
+
+            <!-- PRAWA KOLUMNA -->
+            <Grid Grid.Column="4">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="1*"/>
+                    <RowDefinition Height="10"/>
+                    <RowDefinition Height="1*"/>
+                </Grid.RowDefinitions>
+                <widgets:CriticalAlarmWidget x:Name="AlarmWidget" Grid.Row="0"/>
+                <widgets:PowerGridWidget x:Name="PowerWidget" Grid.Row="2"/>
+            </Grid>
+        </Grid>
+
+        <!-- ==================== OCZEKIWANIE NA UZBROJENIE SESJI ==================== -->
+        <Border x:Name="ArmWaitOverlay" Grid.Row="0" Grid.RowSpan="3" Visibility="Visible"
+                Background="#F5121317" Panel.ZIndex="150">
+            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" MaxWidth="720">
+                <TextBlock Text="🔒" FontSize="48" Foreground="{StaticResource AmberPrimary}" HorizontalAlignment="Center" Margin="0,0,0,8"/>
+                <TextBlock Text="OCZEKIWANIE NA UZBROJENIE SESJI" FontSize="26" FontWeight="Bold" Foreground="{StaticResource AmberPrimary}"
+                           HorizontalAlignment="Center">
+                    <TextBlock.Effect>
+                        <DropShadowEffect Color="#FFBA38" BlurRadius="12" ShadowDepth="0" Opacity="0.7"/>
+                    </TextBlock.Effect>
+                </TextBlock>
+                <TextBlock Text="Otwórz panel TRUTHWATCHER (ten komputer :5000).&#x0a;Z telefonu użyj IP z LAN albo Tailscale, nie localhost:"
+                           FontSize="13" Foreground="{StaticResource AmberDim}" HorizontalAlignment="Center" Margin="0,12,0,10" TextAlignment="Center" TextWrapping="Wrap"/>
+                <Border Background="#1E2023" BorderBrush="{StaticResource OutlineVariant}" BorderThickness="1" CornerRadius="4" Padding="14,8" HorizontalAlignment="Center">
+                    <TextBlock x:Name="TxtTruthwatcherUrls" Text="http://127.0.0.1:5000" FontSize="14" FontWeight="Bold" Foreground="{StaticResource GreenTertiary}" HorizontalAlignment="Center" TextWrapping="Wrap" TextAlignment="Center"/>
+                </Border>
+            </StackPanel>
+        </Border>
+
+        <!-- ==================== EKRAN GAME OVER ==================== -->
+        <Border x:Name="GameOverOverlay" Grid.Row="0" Grid.RowSpan="3" Visibility="Collapsed"
+                Background="#F0121317" Panel.ZIndex="200">
+            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" MaxWidth="720">
+                <TextBlock Text="⚠" FontSize="48" Foreground="#FFB4AB" HorizontalAlignment="Center" Margin="0,0,0,8"/>
+                <TextBlock x:Name="TxtGameOverHeadline" Text="KATASTROFA STATKU" FontSize="28" FontWeight="Bold" Foreground="#FFB4AB"
+                           HorizontalAlignment="Center">
+                    <TextBlock.Effect>
+                        <DropShadowEffect Color="#FFB4AB" BlurRadius="12" ShadowDepth="0" Opacity="0.7"/>
+                    </TextBlock.Effect>
+                </TextBlock>
+                <TextBlock x:Name="TxtGameOverSubtitle" Text="GAME OVER" FontSize="18" FontWeight="Bold" Foreground="{StaticResource AmberPrimary}"
+                           HorizontalAlignment="Center" Margin="0,8,0,16"/>
+                <Border Background="#93000A" BorderBrush="#FFB4AB" BorderThickness="1" Padding="16,10" Margin="0,0,0,16">
+                    <TextBlock x:Name="TxtGameOverReason" Text="" FontSize="14" FontWeight="Bold"
+                               Foreground="#FFDAD6" TextWrapping="Wrap" TextAlignment="Center"/>
+                </Border>
+                <TextBlock x:Name="TxtGameOverFooter" Text="MISJA ZAKOŃCZONA  •  PODSYSTEMY ODCIĘTE" FontSize="11"
+                           Foreground="#9E8E78" HorizontalAlignment="Center"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>

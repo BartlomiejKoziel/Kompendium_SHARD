@@ -1,0 +1,86 @@
+<UserControl x:Class="HERALD.Widgets.CriticalAlarmWidget"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" 
+             d:DesignHeight="260" d:DesignWidth="500"
+             FontFamily="Consolas, Space Mono, JetBrains Mono, Courier New">
+
+    <UserControl.Resources>
+        <SolidColorBrush x:Key="RedError" Color="#FFB4AB"/>
+        <SolidColorBrush x:Key="RedContainer" Color="#93000A"/>
+        <SolidColorBrush x:Key="GreenTertiary" Color="#59FA7E"/>
+        <SolidColorBrush x:Key="OutlineVariant" Color="#514532"/>
+        
+        <!-- Pasy ostrzegawcze (Hazard Stripes) -->
+        <DrawingBrush x:Key="HazardStripesBrush" TileMode="Tile" Viewport="0,0,20,20" ViewportUnits="Absolute">
+            <DrawingBrush.Drawing>
+                <DrawingGroup>
+                    <GeometryDrawing Brush="#380004">
+                        <GeometryDrawing.Geometry>
+                            <RectangleGeometry Rect="0,0,20,20"/>
+                        </GeometryDrawing.Geometry>
+                    </GeometryDrawing>
+                    <GeometryDrawing Brush="#5C0008">
+                        <GeometryDrawing.Geometry>
+                            <PathGeometry Figures="M 0,0 L 10,0 L 20,10 L 20,20 Z M 0,10 L 10,20 L 0,20 Z M 10,0 L 20,0 L 0,20 L 0,10 Z"/>
+                        </GeometryDrawing.Geometry>
+                    </GeometryDrawing>
+                </DrawingGroup>
+            </DrawingBrush.Drawing>
+        </DrawingBrush>
+    </UserControl.Resources>
+
+    <Grid>
+        <!-- 1. STAN NOMINALNY (BRAK AWARII - ZIELONY) -->
+        <Border x:Name="NominalPanel" Background="#0A150D" BorderBrush="{StaticResource GreenTertiary}" BorderThickness="2" Padding="14" CornerRadius="2">
+            <Border.Effect>
+                <DropShadowEffect Color="#59FA7E" BlurRadius="10" ShadowDepth="0" Opacity="0.4"/>
+            </Border.Effect>
+            <Grid>
+                <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                    <TextBlock Text="🛡" FontSize="36" Foreground="{StaticResource GreenTertiary}" HorizontalAlignment="Center">
+                        <TextBlock.Effect><DropShadowEffect Color="#59FA7E" BlurRadius="12" ShadowDepth="0"/></TextBlock.Effect>
+                    </TextBlock>
+                    <TextBlock x:Name="TxtNominalStatus" Text="STATUS: NOMINALNY" FontSize="18" FontWeight="Bold" Foreground="{StaticResource GreenTertiary}" HorizontalAlignment="Center" Margin="0,6,0,4">
+                        <TextBlock.Effect><DropShadowEffect Color="#59FA7E" BlurRadius="8" ShadowDepth="0"/></TextBlock.Effect>
+                    </TextBlock>
+                    <TextBlock x:Name="TxtNominalSubtitle" Text="WSZYSTKIE PODSYSTEMY SPRAWNE" FontSize="11" FontWeight="Bold" Foreground="{StaticResource GreenTertiary}" Opacity="0.8" HorizontalAlignment="Center"/>
+                </StackPanel>
+                <TextBlock x:Name="TxtSystemIdNominal" Text="SYS.ID: ALRM-99-X" FontSize="9" Foreground="{StaticResource GreenTertiary}" Opacity="0.6" HorizontalAlignment="Left" VerticalAlignment="Bottom"/>
+            </Grid>
+        </Border>
+
+        <!-- 2. STAN AWARII (CZERWONY Z ODLICZANIEM I PRZYCISKIEM) -->
+        <Border x:Name="AlarmPanel" Visibility="Collapsed" Background="{StaticResource HazardStripesBrush}" BorderBrush="{StaticResource RedError}" BorderThickness="3" Padding="14" CornerRadius="2">
+            <Border.Effect>
+                <DropShadowEffect Color="#FFB4AB" BlurRadius="12" ShadowDepth="0" Opacity="0.7"/>
+            </Border.Effect>
+            <Grid>
+                <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                    <TextBlock Text="⚠" FontSize="30" Foreground="{StaticResource RedError}" HorizontalAlignment="Center">
+                        <TextBlock.Effect><DropShadowEffect Color="#FFB4AB" BlurRadius="10" ShadowDepth="0"/></TextBlock.Effect>
+                    </TextBlock>
+                    <TextBlock x:Name="TxtAlarmHeader" Text="AWARIA KRYTYCZNA" FontSize="18" FontWeight="Bold" Foreground="{StaticResource RedError}" HorizontalAlignment="Center">
+                        <TextBlock.Effect><DropShadowEffect Color="#FFB4AB" BlurRadius="8" ShadowDepth="0"/></TextBlock.Effect>
+                    </TextBlock>
+                    <Border Background="{StaticResource RedContainer}" BorderBrush="{StaticResource RedError}" BorderThickness="1" Padding="10,3" Margin="0,4,0,6" HorizontalAlignment="Center">
+                        <TextBlock x:Name="TxtAlarmReason" Text="PRZEGRZANIE REAKTORA - SEKCJA B" FontSize="11" FontWeight="Bold" Foreground="#FFDAD6"/>
+                    </Border>
+                    <Border BorderBrush="{StaticResource RedError}" BorderThickness="0,2,0,2" Padding="0,3" Margin="0,0,0,8">
+                        <TextBlock x:Name="TxtAlarmCountdown" Text="09:42 DO KATASTROFY" FontSize="15" FontWeight="Bold" Foreground="{StaticResource RedError}" HorizontalAlignment="Center"/>
+                    </Border>
+                    <Button x:Name="BtnAcknowledge" Content="🚨 PRZYJĄŁEM DO WIADOMOŚCI" Background="#600005" Foreground="#FFDAD6"
+                            BorderBrush="{StaticResource RedError}" BorderThickness="1.5" FontWeight="Bold" FontSize="11" Padding="12,5"
+                            Click="BtnAcknowledge_Click" Cursor="Hand">
+                        <Button.Effect>
+                            <DropShadowEffect Color="#FFB4AB" BlurRadius="6" ShadowDepth="0" Opacity="0.6"/>
+                        </Button.Effect>
+                    </Button>
+                </StackPanel>
+                <TextBlock x:Name="TxtSystemIdAlarm" Text="SYS.ID: ALRM-99-X" FontSize="9" Foreground="{StaticResource RedError}" Opacity="0.7" HorizontalAlignment="Left" VerticalAlignment="Bottom"/>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

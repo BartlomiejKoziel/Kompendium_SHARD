@@ -1,0 +1,130 @@
+{
+  "scenario_id": "SPACESHIP_EXPLORER_01",
+  "game_mode": "INCIDENT_SIMULATOR",
+  "header_title": "ARES-OS // BRIDGE COMMAND (DEEP SPACE MISSION)",
+  "startup_message": "> SESJA UZBROJONA... OCZEKIWANIE NA ROZRUCH GŁÓWNEGO REAKTORA (MODUŁ 01).",
+  "mission_start_message": "> ROZRUCH REAKTORA ZATWIERDZONY. MISJA ROZPOCZĘTA — SEKTOR 7G.",
+  "console_title": "TERMINAL // LOGI OPERACYJNE",
+  "sender_name": "CENTRALA",
+  
+  "vitals": {
+    "hull_label": "PASEK ŻYCIA STATKU",
+    "initial_hull_hp": 100,
+    "subsystems": [
+      { "station_id": "MODULE_04_AI", "label": "POZIOM TLENU", "initial_hp": 100 },
+      { "station_id": "MODULE_03_SW", "label": "SIEĆ ZASILANIA", "initial_hp": 100 },
+      { "station_id": "MODULE_02_POTEN", "label": "NAPĘD", "initial_hp": 100 }
+    ]
+  },
+
+  "stations": [
+    {
+      "station_id": "MODULE_01_START",
+      "widget": "alarm",
+      "title": "AWARIA KRYTYCZNA",
+      "system_id_label": "SYS.ID: ALRM-99-X",
+      "texts": {
+        "nominal_status": "STATUS: NOMINALNY",
+        "nominal_subtitle": "WSZYSTKIE PODSYSTEMY SPRAWNE",
+        "countdown_suffix": "DO KATASTROFY"
+      }
+    },
+    {
+      "station_id": "MODULE_02_POTEN",
+      "widget": "radar",
+      "title": "NAV-SYS // SECTOR SCAN",
+      "system_id_label": "SYS.ID: NAV-01-A",
+      "texts": {
+        "coord_idle": "COORD: [ X: -- // Y: -- // Z: -- ]",
+        "coord_live": "COORD: [ X: {x} // Y: {y} // Z: {z} ]",
+        "coord_solved": "COORD: [ SYNCHRONIZACJA 3D // ZABLOKOWANO ]",
+        "coord_destroyed": "COORD: [ ODCIĘTY // BRAK TELEMETRII ]",
+        "coord_incident": "AWARIA: DRYF WEKTORA ({s}s)"
+      }
+    },
+    {
+      "station_id": "MODULE_03_SW",
+      "widget": "power",
+      "title": "DYSTRYBUCJA ZASILANIA",
+      "system_id_label": "SYS.ID: PWR-03-B",
+      "texts": {
+        "energy_label": "Zapas energii buforowej:",
+        "rails_label": "Stan szyn zasilających (Sekcje 1 - 6):",
+        "rails_wait": "Oczekiwanie na odczyt szyn...",
+        "rails_live": "Szyny: {a} {b} {c} {d} {e} {f}",
+        "status_online": "ONLINE",
+        "status_alarm": "AWARIA",
+        "status_solved": "STABILNY",
+        "status_destroyed": "ODCIĘTY",
+        "destroyed_header": "PODSYSTEM ZNISZCZONY",
+        "destroyed_detail": "Szyny odcięte. Brak zasilania stacji."
+      }
+    },
+    {
+      "station_id": "MODULE_04_AI",
+      "widget": "comms",
+      "title": "COMMS // FREQ",
+      "system_id_label": "SYS.ID: COM-09-F",
+      "texts": {
+        "channel_1": "FQ-GAMMA-9",
+        "channel_2": "FQ-ZETA-4 (ZASZYFR.)",
+        "channel_3": "S.O.S. LOKALNY",
+        "core_idle": "RDZEŃ SI: CZUWANIE  •  SERIA 0/6",
+        "core_calibrating": "RDZEŃ SI: KALIBRACJA  •  SERIA {n}/6",
+        "core_wrong": "RDZEŃ SI: ANOMALIA  •  SERIA 0/6",
+        "core_solved": "RDZEŃ SI: STABILNY  •  SERIA 6/6",
+        "core_incident": "RDZEŃ SI: AWARIA  •  {s}s NA NAPRAWĘ",
+        "core_destroyed": "RDZEŃ SI: ODCIĘTY  •  BRAK ZASILANIA"
+      }
+    }
+  ],
+
+  "game_over": {
+    "headline": "KATASTROFA STATKU",
+    "subtitle": "GAME OVER",
+    "footer": "MISJA ZAKOŃCZONA  •  PODSYSTEMY ODCIĘTE",
+    "header_status": "STATUS: KATASTROFA",
+    "reason_hull_zero": "Integralność kadłuba spadła do 0% — dekompresja kadłuba.",
+    "reason_all_subsystems_zero": "Wszystkie podsystemy statku zostały zniszczone.",
+    "reason_no_stations": "Brak aktywnych podsystemów do monitorowania."
+  },
+
+  "incident_generator": {
+    "min_interval_minutes": 15,
+    "max_interval_minutes": 25,
+    "default_repair_time_seconds": 600,
+    "default_penalty_hull_hp": 10,
+    "default_penalty_subsystem_hp": 25,
+    "panic_mode_seconds": 60
+  },
+
+  "incidents": [
+    {
+      "id": "INC_REACTOR_OVERHEAT",
+      "target_station": "MODULE_03_SW",
+      "alarm_title": "PRZEGRZANIE REAKTORA - SEKCJA B",
+      "terminal_alert": "ALARM: Wykryto przeciążenie na szynach zasilania reaktora! Wymagana rekonfiguracja obwodów w terenie.",
+      "repair_time_seconds": 600,
+      "penalty_hull_hp": 10,
+      "penalty_subsystem_hp": 25
+    },
+    {
+      "id": "INC_PROPULSION_DRIFT",
+      "target_station": "MODULE_02_POTEN",
+      "alarm_title": "DESYNCHRONIZACJA WEKTORA NAPĘDU",
+      "terminal_alert": "ALARM: Dryf wektora ciągu! Przeprowadź ręczną kalibrację koordynatów w Module Nawigacji.",
+      "repair_time_seconds": 600,
+      "penalty_hull_hp": 10,
+      "penalty_subsystem_hp": 25
+    },
+    {
+      "id": "INC_O2_FILTER_FAULT",
+      "target_station": "MODULE_04_AI",
+      "alarm_title": "AWARIA MATRYCY FILTRÓW TLENU",
+      "terminal_alert": "ALARM: Skażenie filtrów podtrzymywania życia! Wskaż anomalię logiczną w rdzeniu AI.",
+      "repair_time_seconds": 600,
+      "penalty_hull_hp": 10,
+      "penalty_subsystem_hp": 25
+    }
+  ]
+}

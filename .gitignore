@@ -1,0 +1,19 @@
+# .NET / WPF
+bin/
+obj/
+*.user
+*.suo
+.vs/
+
+# PlatformIO
+.pio/
+.vscode/
+
+# Konfiguracja bota Telegram z tokenem (wzór: HERALD/telegram_config.example.json)
+telegram_config.json
+
+# Dziennik bramki i pliki systemowe
+SHARD_gateway.log
+Thumbs.db
+Desktop.ini
+.DS_Store
